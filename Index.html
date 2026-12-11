@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operación Náutica 2026 · Escape room</title>
+<style>
+  :root { --azul:#1F3864; --azul2:#2E5395; --gris:#f3f5f9; --verde:#2e7d32; --texto:#1d1d1f; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Arial, Helvetica, sans-serif; color: var(--texto); background: var(--gris); }
+  header { background: var(--azul); color:#fff; padding: 20px 28px; }
+  header h1 { margin:0; font-size: 1.6rem; }
+  header p { margin:6px 0 0; opacity:.9; }
+  nav { display:flex; flex-wrap:wrap; gap:8px; padding:14px 28px; background:#fff; border-bottom:1px solid #dde2ea; position:sticky; top:0; z-index:5; }
+  nav button { border:1px solid var(--azul2); background:#fff; color:var(--azul2); padding:8px 14px; border-radius:6px; cursor:pointer; font-size:.95rem; }
+  nav button.activo { background: var(--azul2); color:#fff; }
+  main { padding: 24px 28px 60px; max-width: 1100px; margin: 0 auto; }
+  section.fase { display:none; }
+  section.fase.activa { display:block; }
+  h2 { color: var(--azul); margin-top:0; }
+  h3 { color: var(--azul2); margin-bottom:6px; }
+  .tarjeta { background:#fff; border-radius:10px; padding:18px 20px; margin:16px 0; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  .pendiente { border:2px dashed #c9a227; background:#fff9e6; color:#6b5300; padding:12px 14px; border-radius:8px; font-size:.95rem; }
+  iframe { width:100%; border:0; border-radius:8px; background:#fff; }
+  .iframe-grande { height: 620px; }
+  .iframe-medio { height: 480px; }
+  .boton { display:inline-block; margin-top:8px; background: var(--azul2); color:#fff; text-decoration:none; padding:10px 16px; border-radius:6px; }
+  ul { line-height:1.5; }
+  .pie { display:flex; justify-content:space-between; margin-top:20px; }
+  .pie button { border:0; background:var(--azul); color:#fff; padding:10px 18px; border-radius:6px; cursor:pointer; }
+  .pie button:disabled { background:#aab; cursor:default; }
+  .insignia { color: var(--verde); font-weight:bold; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Operación Náutica 2026</h1>
+  <p>Escape room digital: desbloquea el puerto y abre la caja fuerte final.</p>
+</header>
+
+<nav id="nav"></nav>
+
+<main>
+
+  <!-- ============ INICIO ============ -->
+  <section class="fase activa" data-id="inicio">
+    <h2>Bienvenida</h2>
+    <p>La empresa de mantenimiento de un puerto balear necesita contratar personal. Tu misión es completar tres pruebas, una por criterio de evaluación, y después la prueba final. Cada prueba entrega un código; con los tres códigos se abre la caja fuerte.</p>
+    <div class="tarjeta">
+      <h3>Cómo funciona</h3>
+      <ul>
+        <li><strong>Prueba A · Radar de empleo</strong> (criterio a): oportunidades de inserción.</li>
+        <li><strong>Prueba B · Privada vs. pública</strong> (criterio b): requisitos del sector privado y de la función pública.</li>
+        <li><strong>Prueba C · Actitudes y aptitudes</strong> (criterio c): lo que pide el sector y lo que tú aportas.</li>
+        <li><strong>Caja fuerte</strong>: introduce los tres códigos y prepara tu minipitch de 60 segundos.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ PRUEBA A ============ -->
+  <section class="fase" data-id="pruebaA">
+    <h2>Prueba A · Radar de empleo</h2>
+    <p>Lee las webs de referencia y responde el cuestionario. Necesitas 8 de 10 aciertos para obtener el código.</p>
+    <div class="tarjeta">
+      <h3>Dónde buscar la información</h3>
+      <ul>
+        <li><a href="https://www.cope.es/emisoras/illes-balears/baleares/mallorca/noticias/nautica-balear-consolida-motor-economico-busca-talento-seguir-creciendo-20260513_3363268.html" target="_blank" rel="noopener">COPE: la náutica balear, motor económico y búsqueda de talento</a></li>
+        <li><a href="https://yemplea.com/en/blog/puestos-mantenimiento-naval-espana-salidas-profesionales" target="_blank" rel="noopener">Yemplea: puestos de mantenimiento naval y salidas profesionales</a></li>
+        <li><a href="https://balearicmarinecluster.com/" target="_blank" rel="noopener">Balearic Marine Cluster: formación, Job Days y empleo del sector</a></li>
+      </ul>
+    </div>
+    <div class="tarjeta">
+      <h3>1. Cuestionario (Google Forms)</h3>
+      <div id="formA"></div>
+    </div>
+    <div class="tarjeta">
+      <h3>2. Emparejar puesto y salario (Educaplay)</h3>
+      <div id="educaA"></div>
+    </div>
+  </section>
+
+  <!-- ============ PRUEBA B ============ -->
+  <section class="fase" data-id="pruebaB">
+    <h2>Prueba B · Empresa privada vs. función pública</h2>
+    <p>Compara los requisitos de las empresas con los de la función pública y responde el quiz en directo.</p>
+    <div class="tarjeta">
+      <h3>Requisitos de acceso a la función pública</h3>
+      <p>Consulta el texto del Estatuto Básico del Empleado Público para comparar con los requisitos de las ofertas privadas:</p>
+      <ul>
+        <li><a href="https://www.boe.es/eli/es/rdlg/2015/10/30/5/con/20240802" target="_blank" rel="noopener">BOE: Estatuto Básico del Empleado Público (RDL 5/2015)</a>. Artículo 56: requisitos generales de acceso. Artículo 76: grupos de titulación.</li>
+        <li><a href="https://balearicmarinecluster.com/" target="_blank" rel="noopener">Balearic Marine Cluster</a>: requisitos y ofertas del sector privado para comparar.</li>
+      </ul>
+      <p>Ejemplos reales de convocatorias públicas (ya cerradas) para comparar los requisitos:</p>
+      <ul>
+        <li><a href="https://www.caib.es/seucaib/ca/arxiuServlet?id=6406246" target="_blank" rel="noopener">Govern de les Illes Balears: empleado/a de servicios en Menorca</a>. Grupo E, nivel 7: no exige ninguna titulación académica.</li>
+        <li><a href="https://intranet.caib.es/eboibfront/pdf/ca/2026/25/1213391" target="_blank" rel="noopener">Ayuntamiento de Maó: plaza de técnico/a (grupo C1)</a>. Exige el grado en arquitectura técnica o titulación equivalente.</li>
+        <li><a href="https://www.boe.es/boe/dias/2025/04/08/pdfs/BOE-A-2025-7059.pdf" target="_blank" rel="noopener">BOE: convocatoria de puestos de la Comunidad Autónoma con grupos C1/C2</a>. Anexo con el grupo y los requisitos de cada puesto.</li>
+      </ul>
+    </div>
+    <div class="tarjeta">
+      <h3>1. Quiz en directo (Kahoot)</h3>
+      <p>Abre el enlace de la sesión cuando el profesorado lo indique. Necesitarás el PIN que aparezca en pantalla.</p>
+      <div id="kahootB"></div>
+    </div>
+  </section>
+
+  <!-- ============ PRUEBA C ============ -->
+  <section class="fase" data-id="pruebaC">
+    <h2>Prueba C · Actitudes y aptitudes</h2>
+    <p>Clasifica las competencias del sector en actitudes y aptitudes, y después responde el cuestionario y tu reflexión individual.</p>
+    <div class="tarjeta">
+      <h3>1. Clasificar (Educaplay)</h3>
+      <div id="educaC"></div>
+    </div>
+    <div class="tarjeta">
+      <h3>2. Cuestionario y reflexión (Google Forms)</h3>
+      <div id="formC"></div>
+    </div>
+  </section>
+
+  <!-- ============ CAJA FUERTE ============ -->
+  <section class="fase" data-id="final">
+    <h2>Caja fuerte</h2>
+    <p>Reúne los tres códigos que has recibido por correo (A, B y C). Con ellos se abre la caja fuerte.</p>
+    <div class="tarjeta">
+      <h3>Tarea de cierre</h3>
+      <p><strong>Minipitch de 60 segundos</strong> (vídeo o texto), titulado <em>"Por qué contratarme en el puerto X"</em>. Incluye una oportunidad del sector, una comparación entre sector privado y función pública, y una actitud y una aptitud propias.</p>
+      <ul>
+        <li>Oportunidades: datos concretos del sector (2 puntos).</li>
+        <li>Privado vs. público: requisitos y accesos con precisión (2 puntos).</li>
+        <li>Actitudes y aptitudes: justificadas con un plan de mejora (2 puntos).</li>
+      </ul>
+      <p class="insignia">Insignias: "Analista de mercado" (A), "Navegante de la Administración" (B), "Perfil 360°" (C).</p>
+    </div>
+  </section>
+
+  <div class="pie">
+    <button id="anterior">← Anterior</button>
+    <button id="siguiente">Siguiente →</button>
+  </div>
+
+</main>
+
+<script>
+/*
+  CONFIGURACIÓN: pega aquí los enlaces de cada herramienta.
+  Déjalo como "" si aún no existe; la página mostrará un aviso en su lugar.
+
+  - formA / formC: enlace de respuesta del Forms (el que acaba en /viewform).
+  - educaA / educaC: enlace "game_url" de la actividad publicada en Educaplay.
+  - kahootB: enlace de la sesión de Kahoot (kahoot.it o el enlace de juego).
+*/
+const ENLACES = {
+  formA:    "https://docs.google.com/forms/d/e/1FAIpQLSc3ygZv_RTVHueI_Dsy8aHg6xBHej1bdgYYDCyBkJNyZ7nqiQ/viewform",
+  educaA:   "https://www.educaplay.com/game/31831355-operacion_nautica_2026_prueba_a_puesto_y_rango_salarial.html",
+  kahootB:  "https://create.kahoot.it/share/operacion-nautica-2026-prueba-b-empresa-privada-vs-funcion-publicaie/774b36d4-f9a6-477e-88db-9517dfdf0156",
+  educaC:   "https://www.educaplay.com/game/31833251-operacion_nautica_2026_prueba_c_actitud_o_aptitud.html",
+  formC:    "https://docs.google.com/forms/d/e/1FAIpQLScbIPEURYt-0-Zq82sVzxv40LDgmW__pbs06g4tKoiBrZFtwQ/viewform"
+};
+
+const SLIDES = [
+  { id: "inicio",  nombre: "Bienvenida" },
+  { id: "pruebaA", nombre: "Prueba A" },
+  { id: "pruebaB", nombre: "Prueba B" },
+  { id: "pruebaC", nombre: "Prueba C" },
+  { id: "final",   nombre: "Caja fuerte" }
+];
+
+function formulario(url) {
+  if (!url) return aviso("Enlace del Forms pendiente.");
+  // Los Forms se incrustan con ?embedded=true
+  const src = url.includes("embedded=") ? url : url + (url.includes("?") ? "&" : "?") + "embedded=true";
+  return iframe(src, "iframe-grande");
+}
+function educaplay(url) {
+  if (!url) return aviso("Actividad de Educaplay pendiente de publicar.");
+  return iframe(url, "iframe-medio");
+}
+function kahoot(url) {
+  if (!url) return aviso("Enlace de Kahoot pendiente. Cuando el profesorado abra la sesión, se mostrará aquí.");
+  return `<a class="boton" href="${url}" target="_blank" rel="noopener">Abrir Kahoot</a>`;
+}
+function iframe(src, clase) {
+  return `<iframe class="${clase}" src="${src}" allow="fullscreen" loading="lazy"></iframe>`;
+}
+function aviso(texto) {
+  return `<div class="pendiente">${texto}</div>`;
+}
+
+document.getElementById("formA").innerHTML   = formulario(ENLACES.formA);
+document.getElementById("educaA").innerHTML  = educaplay(ENLACES.educaA);
+document.getElementById("kahootB").innerHTML = kahoot(ENLACES.kahootB);
+document.getElementById("educaC").innerHTML  = educaplay(ENLACES.educaC);
+document.getElementById("formC").innerHTML   = formulario(ENLACES.formC);
+
+// Navegación por fases
+const fases = Array.from(document.querySelectorAll("section.fase"));
+const nav = document.getElementById("nav");
+let actual = 0;
+
+SLIDES.forEach((s, i) => {
+  const b = document.createElement("button");
+  b.textContent = s.nombre;
+  b.dataset.i = i;
+  b.addEventListener("click", () => mostrar(i));
+  nav.appendChild(b);
+});
+
+function mostrar(i) {
+  actual = Math.max(0, Math.min(i, fases.length - 1));
+  fases.forEach((f, k) => f.classList.toggle("activa", k === actual));
+  nav.querySelectorAll("button").forEach((b, k) => b.classList.toggle("activo", k === actual));
+  document.getElementById("anterior").disabled = actual === 0;
+  document.getElementById("siguiente").disabled = actual === fases.length - 1;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+document.getElementById("anterior").addEventListener("click", () => mostrar(actual - 1));
+document.getElementById("siguiente").addEventListener("click", () => mostrar(actual + 1));
+mostrar(0);
+</script>
+
+</body>
+</html>
